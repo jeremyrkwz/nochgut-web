@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konto &amp; Daten löschen – NochGut</title>
+  <meta name="description" content="Anleitung zur vollständigen Löschung deines NochGut-Kontos und aller zugehörigen Cloud-Daten." />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="NochGut App-Icon" />
+        <span>NochGut</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="./index.html">Start</a>
+        <a href="./datenschutz.html">Datenschutz</a>
+        <a href="./impressum.html">Impressum</a>
+        <a class="active" href="./konto-loeschen.html">Konto löschen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Konto &amp; Daten löschen</h1>
+      <p>So löschst du dein NochGut-Konto und alle zugehörigen Daten vollständig und unwiderruflich.</p>
+    </div>
+
+    <section class="card-stack">
+      <article class="card" style="border-color: var(--brand-border);">
+        <h2>Option 1: Direkt in der App (sofort)</h2>
+        <ol>
+          <li>Öffne die App <strong>NochGut</strong> auf deinem Android-Gerät.</li>
+          <li>Wechsle unten rechts auf den Tab <strong>Liste &amp; Profil</strong>.</li>
+          <li>Tippe auf <strong>Konto &amp; Cloud-Sync</strong>.</li>
+          <li>Tippe auf <strong>Konto unwiderruflich löschen</strong> und bestätige den Sicherheitshinweis.</li>
+        </ol>
+        <p style="margin-top: 12px;">
+          Dein Konto und alle Cloud-Einträge werden unmittelbar über eine abgesicherte Datenbank-Funktion entfernt.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Option 2: Löschung per E-Mail (falls kein App-Zugriff besteht)</h2>
+        <p>
+          Wenn du die App bereits deinstalliert hast oder keinen Zugriff mehr auf dein Gerät hast, sende uns bitte eine kurze E-Mail von der E-Mail-Adresse deines NochGut-Kontos mit dem Betreff <em>„Kontolöschung NochGut“</em> an:
+        </p>
+        <p style="margin-top: 10px;">
+          <span class="placeholder">[VOR LAUNCH AUSFÜLLEN: support@beispiel-domain.de]</span>
+        </p>
+        <p style="margin-top: 10px;">
+          Wir löschen dein Konto unverzüglich, spätestens jedoch innerhalb von <strong>14 Tagen</strong> nach Eingang deiner Anfrage, und senden dir eine kurze Bestätigung.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>Welche Daten werden gelöscht?</h2>
+        <ul>
+          <li><strong>Sofort gelöschte Cloud-Daten (via <code>ON DELETE CASCADE</code>):</strong>
+            <ul>
+              <li>Authentifizierungskonto &amp; E-Mail-Adresse (<code>auth.users</code>)</li>
+              <li>Nutzerprofil &amp; Einstellungen (<code>user_profiles</code>)</li>
+              <li>Gesamter Vorratsbestand &amp; Verlauf (<code>inventory_items</code>)</li>
+              <li>Einkaufsliste (<code>shopping_list_items</code>)</li>
+              <li>Gespeicherte KI-Rezepte (<code>saved_recipes</code>)</li>
+            </ul>
+          </li>
+          <li><strong>Lokale Gerätedaten:</strong> Werden beim Löschen in der App ebenfalls zurückgesetzt oder beim Deinstallieren von NochGut automatisch vom Android-System entfernt.</li>
+          <li><strong>Hinweis zu Google Play Abos:</strong> Ein eventuell aktives Abonnement muss separat in deinen Google Play Store Abo-Einstellungen gekündigt werden, da Google die Zahlungsabwicklung eigenständig verwaltet.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 NochGut</span>
+      <div class="footer-links">
+        <a href="./index.html">Start</a>
+        <a href="./datenschutz.html">Datenschutz</a>
+        <a href="./impressum.html">Impressum &amp; AGB</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

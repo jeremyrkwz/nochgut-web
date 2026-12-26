@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Datenschutzerklärung – NochGut</title>
+  <meta name="description" content="Informationen zur Verarbeitung personenbezogener Daten in der Android-App NochGut gemäß DSGVO." />
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <img src="./icon.png" alt="NochGut App-Icon" />
+        <span>NochGut</span>
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <a href="./index.html">Start</a>
+        <a class="active" href="./datenschutz.html">Datenschutz</a>
+        <a href="./impressum.html">Impressum</a>
+        <a href="./konto-loeschen.html">Konto löschen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-title">
+      <h1>Datenschutzerklärung</h1>
+      <p>Informationen zur Datenverarbeitung in der App <strong>NochGut</strong> (Stand: Dezember 2026).</p>
+    </div>
+
+    <section class="card-stack">
+      <div class="notice">
+        <strong>Hinweis vor Store-Veröffentlichung:</strong> Die mit <code>[VOR LAUNCH AUSFÜLLEN]</code> markierten Platzhalter müssen vor dem öffentlichen Start im Google Play Store mit den echten Betreiberangaben ergänzt werden.
+      </div>
+
+      <article class="card">
+        <h2>1. Verantwortlicher</h2>
+        <p>
+          <span class="placeholder">[VOR LAUNCH AUSFÜLLEN: Vor- und Nachname / Firma]</span><br />
+          <span class="placeholder">[VOR LAUNCH AUSFÜLLEN: Straße und Hausnummer]</span><br />
+          <span class="placeholder">[VOR LAUNCH AUSFÜLLEN: PLZ Ort, Deutschland]</span><br />
+          E-Mail: <span class="placeholder">[VOR LAUNCH AUSFÜLLEN: datenschutz@beispiel-domain.de]</span>
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>2. Grundsatz: Datensparsamkeit &amp; kein Tracking</h2>
+        <p>
+          NochGut setzt <strong>keine Werbe-Netzwerke</strong>, <strong>keine Tracking-Cookies</strong> und keine Drittanbieter-Analyse-SDKs für Werbezwecke ein. Auch diese Website lädt keine externen Schriftarten, Skripte oder Tracker.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>3. Lokale Speicherung &amp; freiwilliges Cloud-Konto (Supabase)</h2>
+        <p>
+          Du kannst NochGut grundsätzlich auch ohne Registrierung nutzen. In diesem Fall verbleiben dein Vorrat, deine Einkaufsliste, gespeicherte Rezepte und Einstellungen lokal auf deinem Gerät.
+        </p>
+        <ul>
+          <li><strong>Freiwillige Anmeldung &amp; Cloud-Sync:</strong> Wenn du ein Konto anlegst, werden deine E-Mail-Adresse, Authentifizierungsdaten sowie deine synchronisierten Vorrats-, Einkaufs-, Rezept- und Profileinstellungen über <strong>Supabase</strong> (EU-Region) verarbeitet. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung).</li>
+          <li><strong>Sichere Token-Speicherung:</strong> Sitzungs-Tokens werden auf Android verschlüsselt im System-Keystore (Android Keystore / SecureStore) gespeichert.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>4. KI-Funktionen (Google Gemini API)</h2>
+        <p>
+          Bei aktiver Nutzung von KI-Funktionen (Produktfoto-Analyse, Kassenzettel-Import oder Rezeptvorschläge) werden die hierfür notwendigen Daten verschlüsselt über HTTPS an die <strong>Google Gemini API</strong> (Google Ireland Limited / Google LLC) übermittelt:
+        </p>
+        <ul>
+          <li>Stark komprimierte Bildausschnitte bei Produktfoto- oder Kassenzettel-Scans (werden von NochGut <strong>nicht dauerhaft</strong> in einem Cloud-Speicher abgelegt).</li>
+          <li>Vorratsnamen, Mengen, Lagerorte sowie deine gewählten Allergie- und Ernährungsfilter bei der Rezeptgenerierung.</li>
+        </ul>
+        <p style="margin-top: 10px;">
+          Im produktiven Store-Betrieb läuft die Kommunikation über unseren abgesicherten Server-Proxy (Supabase Edge Function), sodass kein API-Schlüssel in der App ausgeliefert wird. Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>5. Barcode-Abfrage (Open Food Facts)</h2>
+        <p>
+          Beim Scannen eines Barcodes wird ausschließlich die erkannte Ziffernfolge (z. B. EAN-13) an die offene Datenbank <strong>Open Food Facts</strong> gesendet, um Produktname, Kategorie, Füllmenge und Nährwerte abzurufen. Es werden dabei keine personenbezogenen Kontodaten übermittelt.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>6. Geräteberechtigungen</h2>
+        <ul>
+          <li><strong>Kamera &amp; Fotomediathek:</strong> Werden ausschließlich dann aufgerufen, wenn du aktiv einen Scan startest oder ein Foto zur Analyse auswählst. NochGut nimmt kein Audio auf (<code>RECORD_AUDIO</code> ist blockiert).</li>
+          <li><strong>Benachrichtigungen:</strong> Werden ausschließlich lokal auf deinem Gerät geplant, um dich vor ablaufenden Lebensmitteln zu warnen.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>7. Speicherdauer &amp; Löschung</h2>
+        <p>
+          Lokal gespeicherte Daten verbleiben auf deinem Gerät, bis du sie in der App zurücksetzt oder die App deinstallierst. Cloud-Daten werden so lange gespeichert, wie dein Konto aktiv ist. Bei Kontolöschung werden sämtliche verknüpften Daten automatisch gelöscht. Details findest du auf der Seite <a href="./konto-loeschen.html">Konto löschen</a>.
+        </p>
+      </article>
+
+      <article class="card">
+        <h2>8. Deine Rechte nach der DSGVO (Art. 15–20, 77)</h2>
+        <ul>
+          <li><strong>Auskunft &amp; Datenübertragbarkeit:</strong> In der App unter <em>Liste &amp; Profil</em> kannst du deine Daten jederzeit als JSON-Datei exportieren.</li>
+          <li><strong>Berichtigung &amp; Löschung:</strong> Einträge sind jederzeit editierbar und löschbar; dein gesamtes Konto kannst du direkt in der App unwiderruflich entfernen.</li>
+          <li><strong>Widerspruch &amp; Beschwerderecht:</strong> Du hast das Recht auf Beschwerde bei einer zuständigen Datenschutz-Aufsichtsbehörde in Deutschland.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 NochGut</span>
+      <div class="footer-links">
+        <a href="./index.html">Start</a>
+        <a href="./impressum.html">Impressum &amp; AGB</a>
+        <a href="./konto-loeschen.html">Konto löschen</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
