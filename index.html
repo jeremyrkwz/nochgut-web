@@ -17,6 +17,9 @@
       </a>
       <nav aria-label="Hauptnavigation">
         <a class="active" href="./index.html">Start</a>
+        <a href="#funktionen">Funktionen</a>
+        <a href="#einblick">Einblick</a>
+        <a href="#faq">FAQ</a>
         <a href="./datenschutz.html">Datenschutz</a>
         <a href="./impressum.html">Impressum</a>
         <a href="./konto-loeschen.html">Konto löschen</a>
@@ -33,8 +36,14 @@
         NochGut behält deinen Kühlschrank, Vorratsschrank und Gefrierschrank im Blick – mit FEFO-Ampel, schnellem Barcode-Scanner, KI-Kassenzettel-Import und passenden Reste-Rezepten.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#funktionen">Funktionen entdecken</a>
-        <a class="btn btn-secondary" href="./datenschutz.html">Datenschutz (DSGVO)</a>
+        <a class="btn btn-primary" href="#einblick">Einblick ansehen</a>
+        <a class="btn btn-secondary" href="#faq">Häufige Fragen</a>
+      </div>
+    </section>
+
+    <section aria-label="NochGut Feature-Banner">
+      <div class="feature-banner">
+        <img src="./feature-graphic.png" alt="NochGut – FEFO-Ampel und smarte Vorratsverwaltung" />
       </div>
     </section>
 
@@ -55,8 +64,120 @@
         </article>
         <article class="card">
           <h3>Euro-Ersparnis &amp; lokale Pushs</h3>
-          <p>Sieh in deiner Rettungs-Bilanz, wie viel Geld du durch verbrauchte Lebensmittel sparst. Rechtzeitige Erinnerungen landen lokal auf deinem Android-Sperrbildschirm.</p>
+          <p>Sieh in deiner Rettungs-Bilanz mit Streak &amp; 4-Monats-Verlauf, wie viel Geld du sparst. Rechtzeitige Erinnerungen landen lokal auf deinem Android-Sperrbildschirm.</p>
         </article>
+      </div>
+    </section>
+
+    <!-- Hinweis: Die 3 Mockup-Rahmen unten lassen sich vor dem Play-Store-Launch 1:1 durch echte Android-Screenshots (<img src="./screenshot-1.png" ...>) ersetzen. -->
+    <section id="einblick">
+      <h2>Einblick in die App</h2>
+      <p class="section-lead">Aufgeräumt im Dark Mode (auch umschaltbar auf Light Mode) – optimiert für schnelle Nutzung im Alltag.</p>
+
+      <div class="preview-grid">
+        <article class="phone-card">
+          <div class="phone-frame" aria-label="Vorschau Home-Dashboard und Ersparnis-Bilanz">
+            <div class="phone-notch"></div>
+            <div class="mock-label">NochGut</div>
+            <div class="mock-title">Dein Vorrat im Blick</div>
+            <div class="mock-tiles">
+              <div class="mock-tile"><strong class="tone-red">2</strong><span>Kritisch</span></div>
+              <div class="mock-tile"><strong class="tone-amber">4</strong><span>Bald</span></div>
+              <div class="mock-tile"><strong class="tone-green">11</strong><span>Frisch</span></div>
+            </div>
+            <div class="mock-box highlight">
+              <strong>Rette mich jetzt</strong>
+              <div class="mock-muted">3 Rezepte · mind. 1 unter 15 Min.</div>
+            </div>
+            <div class="mock-box">
+              <div class="mock-row">
+                <strong>28,40 € gerettet</strong>
+                <span class="mock-pill amber">9 Tage Streak</span>
+              </div>
+              <div class="mock-bars" aria-hidden="true">
+                <div class="mock-bar" style="height: 36%;"></div>
+                <div class="mock-bar" style="height: 58%;"></div>
+                <div class="mock-bar" style="height: 74%;"></div>
+                <div class="mock-bar active" style="height: 100%;"></div>
+              </div>
+            </div>
+          </div>
+          <div class="phone-caption">
+            <h3>1. Home &amp; Ersparnis-Bilanz</h3>
+            <p>Ampel-Status, Zero-Waste-Streak und 4-Monats-Ersparnis auf einen Blick.</p>
+          </div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame" aria-label="Vorschau 4-in-1-Scanner">
+            <div class="phone-notch"></div>
+            <div class="mock-label">Scanner</div>
+            <div class="mock-title">Sekundenschnell erfasst</div>
+            <div class="mock-scan-modes">
+              <div class="mock-scan-mode active">Produktfoto</div>
+              <div class="mock-scan-mode">Barcode</div>
+              <div class="mock-scan-mode">Kassenzettel</div>
+            </div>
+            <div class="mock-viewfinder">
+              <span class="mock-pill green">EAN + MHD erkannt</span>
+              <strong>Skyr Natur 500 g</strong>
+              <span class="mock-muted">Kühlschrank · ~ 1,49 € · MHD 02.01.</span>
+            </div>
+            <div class="mock-box">
+              <div class="mock-row">
+                <span>Kassenzettel-Prüfliste</span>
+                <span class="mock-pill green">11 Artikel</span>
+              </div>
+              <div class="mock-muted">Lagerort, Abteilung &amp; Preis sofort anpassbar</div>
+            </div>
+          </div>
+          <div class="phone-caption">
+            <h3>2. 4-in-1-Scanner</h3>
+            <p>EAN-Barcode, KI-Produktfoto (inkl. Rückseiten-Kombi) &amp; kompletter Bon-Import.</p>
+          </div>
+        </article>
+
+        <article class="phone-card">
+          <div class="phone-frame" aria-label="Vorschau Rezepte und Einkaufsliste">
+            <div class="phone-notch"></div>
+            <div class="mock-label">Rezepte</div>
+            <div class="mock-title">Sofort kochen statt wegwerfen</div>
+            <div class="mock-box">
+              <div class="mock-row" style="margin-bottom: 4px;">
+                <span class="mock-pill green">100 % vorrätig</span>
+                <span class="mock-muted">15 Min.</span>
+              </div>
+              <strong>Hähnchen-Spinat-Pfanne</strong>
+              <div class="mock-muted">550 kcal · 45 g Protein · Budget</div>
+            </div>
+            <div class="mock-box">
+              <div class="mock-row" style="margin-bottom: 4px;">
+                <span class="mock-pill amber">Fehlt: Knoblauch</span>
+                <span class="mock-muted">20 Min.</span>
+              </div>
+              <strong>Cremige Vollkorn-Penne</strong>
+              <div class="mock-muted">Mit 1 Tipp auf die Einkaufsliste</div>
+            </div>
+            <div class="mock-box">
+              <div class="mock-row">
+                <span>Offline-Modus bereit</span>
+                <span class="mock-pill green">Ohne Werbung</span>
+              </div>
+            </div>
+          </div>
+          <div class="phone-caption">
+            <h3>3. KI-Rezepte &amp; Liste</h3>
+            <p>Fehlende Zutaten direkt im Badge sichtbar – mit automatischer Bestands-Ausbuchung.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="play-soon-box">
+        <div>
+          <strong>Bald verfügbar für Android</strong>
+          <div class="mock-muted">Der Start im Google Play Store wird aktuell vorbereitet.</div>
+        </div>
+        <span class="play-badge-placeholder">Google Play Store · In Vorbereitung</span>
       </div>
     </section>
 
@@ -88,11 +209,51 @@
       </div>
     </section>
 
+    <section id="faq">
+      <h2>Häufige Fragen (FAQ)</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Wie unterscheidet NochGut zwischen MHD und Verbrauchsdatum?</summary>
+          <p>Bei Produkten mit <strong>Mindesthaltbarkeitsdatum (MHD)</strong> weist NochGut nach Ablauf darauf hin, zuerst eine Sicht-, Geruchs- und Geschmacksprobe zu machen. Bei leicht verderblichen Waren mit <strong>Verbrauchsdatum</strong> (z. B. rohes Fleisch oder Fisch) warnt die App ausdrücklich und priorisiert diese in der FEFO-Liste immer vor MHD-Artikeln. KI-Schätzungen sind mit „~“ gekennzeichnet und unverbindliche Richtwerte.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Wie funktioniert der Kassenzettel- &amp; Produktfoto-Scan?</summary>
+          <p>Du fotografierst deinen Kassenbon oder die Produkt-Rückseite direkt in der App. Die komprimierte Aufnahme wird kurzzeitig über unseren abgesicherten Server-Proxy an die Google Gemini API gesendet, automatisch in Artikel, Lagerort, Abteilung, geschätztes MHD und (bei Bons) Preis zerlegt – und anschließend in einer einfachen Prüfliste angezeigt, bevor du sie übernimmst. Bei Produktfotos mit sichtbarem EAN-Code ergänzt NochGut zusätzlich exakte Produktdaten und Nährwerte über Open Food Facts.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Funktioniert NochGut auch komplett offline und ohne Konto?</summary>
+          <p>Ja. Du kannst Vorrat, FEFO-Ampel, Einkaufsliste, Verlauf und lokale Benachrichtigungen vollständig lokal auf deinem Android-Gerät und ohne Registrierung nutzen. Bei fehlender Internetverbindung zeigt die App ein dezentes Offline-Banner; nur KI-Analysen und Online-Barcode-Abfragen pausieren, bis du wieder Empfang hast.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Was ist in NochGut Free enthalten und was kostet Pro?</summary>
+          <p><strong>NochGut Free</strong> ist dauerhaft kostenlos und beinhaltet unbegrenzten Vorrat, unbegrenzte Einkaufsliste, unbegrenztes Barcode-Scannen (Open Food Facts), FEFO-Ampel, lokale Sperrbildschirm-Pushs sowie <strong>10 KI-Aktionen pro Monat</strong>. Wer mehr scannt oder regelmäßig KI-Rezepte nutzt, kann optional auf <strong>NochGut Pro</strong> (2,99 €/Monat oder 24,99 €/Jahr inkl. 7 Tagen Testphase) upgraden – jederzeit direkt im Google Play Store kündbar.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Kann ich meine Daten auf ein neues Handy mitnehmen?</summary>
+          <p>Ja, auf zwei Wegen: Mit einem freiwilligen Cloud-Konto werden Vorrat, Einkaufsliste und gespeicherte Rezepte automatisch synchronisiert. Alternativ kannst du deine Daten unter <em>Liste &amp; Profil</em> jederzeit als <strong>JSON-Backup exportieren</strong> und auf dem neuen Gerät über <strong>Backup wiederherstellen (JSON)</strong> wieder einlesen.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Werden meine Fotos oder Daten gespeichert oder für Werbung genutzt?</summary>
+          <p>Nein. NochGut enthält <strong>keine Werbebanner und keine Tracking-SDKs</strong>. Produkt- und Kassenzettelfotos werden von NochGut nicht dauerhaft in einem Cloud-Speicher abgelegt, sondern nur kurzzeitig zur Auswertung verarbeitet. Auch diese Website verzichtet vollständig auf Cookies, Tracker und externe Schriftarten.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Wie kann ich mein Konto und alle Daten löschen?</summary>
+          <p>Direkt in der App unter <em>Liste &amp; Profil → Konto &amp; Cloud-Sync → Konto unwiderruflich löschen</em> – oder per E-Mail-Anfrage, falls du keinen Zugriff mehr auf die App hast. Alle Details findest du auf unserer Seite <a href="./konto-loeschen.html">Konto &amp; Daten löschen</a>.</p>
+        </details>
+      </div>
+    </section>
+
     <section>
       <div class="card">
         <h3>Datenschutz ohne Tracking</h3>
         <p>
-          NochGut verzichtet bewusst auf Werbe-Banner und Tracking-SDKs. Deine Daten gehören dir: Du kannst deinen Vorrat jederzeit als JSON exportieren oder dein Cloud-Konto samt aller Daten direkt in der App unwiderruflich löschen.
+          NochGut verzichtet bewusst auf Werbe-Banner und Tracking-SDKs. Deine Daten gehören dir: Du kannst deinen Vorrat jederzeit als JSON exportieren, wiederherstellen oder dein Cloud-Konto samt aller Daten direkt in der App unwiderruflich löschen.
         </p>
       </div>
     </section>
@@ -102,6 +263,8 @@
     <div class="container footer-inner">
       <span>© 2026 NochGut</span>
       <div class="footer-links">
+        <a href="#einblick">Einblick</a>
+        <a href="#faq">FAQ</a>
         <a href="./datenschutz.html">Datenschutz</a>
         <a href="./impressum.html">Impressum &amp; AGB</a>
         <a href="./konto-loeschen.html">Konto löschen</a>
