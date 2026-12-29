@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <title>E-Mail bestätigt – NochGut</title>
   <meta name="description" content="Deine E-Mail-Adresse für NochGut wurde erfolgreich bestätigt." />
   <meta property="og:type" content="website" />
@@ -36,11 +38,22 @@
   </header>
 
   <main class="container">
-    <section class="hero">
+    <section class="hero" id="confirm-success">
       <div class="badge" style="font-size: 0.9rem; padding: 7px 16px;">✓ Erfolgreich bestätigt</div>
       <h1>Deine E-Mail ist bestätigt!</h1>
       <p class="subtitle">
         Vielen Dank! Dein NochGut-Konto ist jetzt aktiviert. Du kannst dieses Fenster einfach schließen, zur App <strong>NochGut</strong> zurückkehren und dich anmelden.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="./index.html">Zur NochGut-Startseite</a>
+      </div>
+    </section>
+
+    <section class="hero" id="confirm-error" style="display: none;">
+      <div class="badge" style="font-size: 0.9rem; padding: 7px 16px; background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.4); color: #fca5a5;">⚠ Link ungültig oder abgelaufen</div>
+      <h1>Bestätigung nicht möglich</h1>
+      <p class="subtitle" id="confirm-error-text">
+        Dieser Bestätigungslink ist leider ungültig, bereits verwendet oder abgelaufen. Bitte öffne <strong>NochGut</strong> und fordere eine neue Bestätigungs-E-Mail an oder melde dich an, falls dein Konto bereits aktiv ist.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="./index.html">Zur NochGut-Startseite</a>
@@ -58,5 +71,37 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var hashStr = window.location.hash ? window.location.hash.substring(1) : '';
+      var searchStr = window.location.search ? window.location.search.substring(1) : '';
+      var hashParams = new URLSearchParams(hashStr);
+      var queryParams = new URLSearchParams(searchStr);
+
+      var error = hashParams.get('error') || queryParams.get('error') || '';
+      var errorCode = hashParams.get('error_code') || queryParams.get('error_code') || '';
+      var errorDesc = hashParams.get('error_description') || queryParams.get('error_description') || '';
+
+      // Tokens & Fehlerparameter sofort aus Adresszeile/History entfernen
+      if ((window.location.hash || window.location.search) && window.history && typeof window.history.replaceState === 'function') {
+        window.history.replaceState(null, '', window.location.pathname);
+      }
+
+      if (error || errorCode || errorDesc) {
+        var successEl = document.getElementById('confirm-success');
+        var errorEl = document.getElementById('confirm-error');
+        var errorTextEl = document.getElementById('confirm-error-text');
+        if (successEl) successEl.style.display = 'none';
+        if (errorEl) errorEl.style.display = 'block';
+        if (errorTextEl && errorDesc) {
+          errorTextEl.textContent =
+            'Dieser Bestätigungslink konnte nicht verwendet werden (' +
+            errorDesc.replace(/\+/g, ' ') +
+            '). Falls ein E-Mail-Sicherheitsscanner den Link bereits geprüft hat, ist dein Konto möglicherweise trotzdem aktiv – probiere in der NochGut-App einfach die Anmeldung oder fordere einen neuen Link an.';
+        }
+      }
+    })();
+  </script>
 </body>
 </html>

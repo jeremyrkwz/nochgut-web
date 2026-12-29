@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
   <title>Passwort zurücksetzen – NochGut</title>
   <meta name="description" content="Setze ein neues Passwort für dein NochGut-Konto." />
   <meta property="og:type" content="website" />
@@ -153,12 +155,17 @@
       var SUPABASE_ANON_KEY = 'sb_publishable_ZdGyz-qPkgNQZwlEOOMacA_YNkX6HGz';
 
       var rawHash = window.location.hash ? window.location.hash.substring(1) : '';
-      var params = new URLSearchParams(rawHash);
-      var accessToken = params.get('access_token') || '';
-      var errorDesc = params.get('error_description') || '';
+      var rawSearch = window.location.search ? window.location.search.substring(1) : '';
+      var hashParams = new URLSearchParams(rawHash);
+      var queryParams = new URLSearchParams(rawSearch);
 
-      // Hash aus der Browser-Adresszeile entfernen (Token nicht in History/Referrer belassen)
-      if (window.location.hash && window.history && typeof window.history.replaceState === 'function') {
+      var accessToken = hashParams.get('access_token') || queryParams.get('access_token') || '';
+      var tokenHash = queryParams.get('token_hash') || hashParams.get('token_hash') || '';
+      var recoveryType = queryParams.get('type') || hashParams.get('type') || '';
+      var errorDesc = hashParams.get('error_description') || queryParams.get('error_description') || '';
+
+      // Hash & Query-Parameter sofort aus der Browser-Adresszeile entfernen (Token nicht in History/Referrer belassen)
+      if ((window.location.hash || window.location.search) && window.history && typeof window.history.replaceState === 'function') {
         window.history.replaceState(null, '', window.location.pathname);
       }
 
@@ -174,15 +181,51 @@
         statusBox.className = 'status-box status-error';
       }
 
-      if (errorDesc || !accessToken) {
-        if (errorDesc) {
-          invalidText.textContent = 'Dieser Reset-Link konnte nicht verwendet werden (' + errorDesc + '). Bitte fordere in der NochGut-App unter „Passwort vergessen?“ einen neuen Link an.';
+      function showInvalid(msg) {
+        if (msg) {
+          invalidText.textContent = msg;
         }
+        form.classList.add('hidden');
         invalidBox.classList.remove('hidden');
+      }
+
+      if (errorDesc) {
+        showInvalid('Dieser Reset-Link konnte nicht verwendet werden (' + errorDesc.replace(/\+/g, ' ') + '). Bitte fordere in der NochGut-App unter „Passwort vergessen?“ einen neuen Link an.');
         return;
       }
 
-      form.classList.remove('hidden');
+      if (!accessToken && tokenHash && recoveryType === 'recovery') {
+        fetch(SUPABASE_URL + '/auth/v1/verify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ token_hash: tokenHash, type: 'recovery' })
+        })
+          .then(function (resp) {
+            if (!resp.ok) {
+              throw new Error('Link ungültig oder abgelaufen.');
+            }
+            return resp.json();
+          })
+          .then(function (data) {
+            if (data && data.access_token) {
+              accessToken = data.access_token;
+              form.classList.remove('hidden');
+            } else {
+              showInvalid();
+            }
+          })
+          .catch(function () {
+            showInvalid();
+          });
+      } else if (!accessToken) {
+        showInvalid();
+        return;
+      } else {
+        form.classList.remove('hidden');
+      }
 
       form.addEventListener('submit', function (event) {
         event.preventDefault();

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /bestaetigt.html
+Disallow: /passwort-zuruecksetzen.html
+
+Sitemap: https://jeremyrkwz.github.io/nochgut-web/sitemap.xml
